@@ -9,7 +9,9 @@ from itertools import combinations
 from sklearn.svm import SVC
 from sklearn.model_selection import RepeatedStratifiedKFold
 
-d = pd.read_csv('D:/Data_Mining_Project_07/data/Bikes_07.csv')
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+d = pd.read_csv(ROOT / "data" / "raw" / "Bikes_07.csv")
 F = ['temp','rain','wind','classes','people','bikes']
 C_ = ['Low','Mid','High']
 tr, va, te = [d[d['set']==s].reset_index(drop=True) for s in ('train','valid','test')]
@@ -145,6 +147,8 @@ for label,m in [('ovr',ovr),('ovo',ovo)]:
 print('z D1755',dict(zip(F,x.round(2))))
 
 # 6. Figures
+OUT = ROOT / "Question-3" / "Figures"
+OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.size':9})
 col = {'Low':'#2471a3','Mid':'#aab7b8','High':'#c0392b'}
 fig,ax = plt.subplots(1,2,figsize=(6.6,3.0))
