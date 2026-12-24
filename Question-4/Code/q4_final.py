@@ -3,9 +3,15 @@ Data Mining Project 07 - Question 4: Checking both predictions
 Keep Bikes_07.csv in the same folder, then run:  python q4_final.py
 The two final models are exactly those fixed in Questions 2 and 3.
 """
+from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+ROOT = Path(__file__).resolve().parents[2]
+FIGURES = ROOT / "Question-4" / "Figures"
+RESULTS = ROOT / "Question-4" / "Results"
+FIGURES.mkdir(parents=True, exist_ok=True)
+RESULTS.mkdir(parents=True, exist_ok=True)
 from sklearn.svm import SVC
-d = pd.read_csv('Bikes_07.csv')
+d = pd.read_csv(ROOT / "data" / "raw" / "Bikes_07.csv")
 F = ['temp','rain','wind','classes','people','bikes']; C_ = ['Low','Mid','High']
 tr, va, te = [d[d['set']==s].reset_index(drop=True) for s in ('train','valid','test')]
 fill = tr[F].median(); fill['temp'] = tr.temp.mean()
@@ -52,7 +58,7 @@ for day in ['D2884','D9923']:
     r = t[t.day==day].iloc[0]; y = C_.index(r.level)
     ax.annotate(day,(r.net,y),(r.net,y+.38),ha='center',fontsize=8,arrowprops=dict(arrowstyle='->'))
 ax.set_ylim(-.5,2.6); ax.set_xlabel('opening bikes - actual rentals (test days)'); ax.set_ylabel('actual level')
-plt.tight_layout(); plt.savefig('q4_fig1.png',dpi=200)
+plt.tight_layout(); plt.savefig(FIGURES / 'q4_fig1.png',dpi=200)
 
 # How much can (opening count, actual rentals) recover? k nearest TRAINING days, k chosen on validation
 g = ['bikes','rides']; gm, gs = tr[g].mean(), tr[g].std(ddof=0)
@@ -109,5 +115,5 @@ for c in ['Mid','Low','High']:
 lim=[t.rides.min()-5,t.rides.max()+5]; ax.plot(lim,lim,'k--',lw=1)
 for day,off in [('D2884',(-45,12)),('D9923',(8,-22))]:
     q=t[t.day==day].iloc[0]; ax.annotate(day,(q.rides,q.rides_hat),(q.rides+off[0],q.rides_hat+off[1]),arrowprops=dict(arrowstyle='->'),fontsize=8)
-ax.set_xlabel('actual rides (test)'); ax.set_ylabel('predicted rides'); ax.legend(title='actual level'); plt.tight_layout(); plt.savefig('q4_fig2.png',dpi=200)
-t[['day','rides','rides_hat','level','level_hat']].round(1).to_csv('q4_test.csv',index=False)
+ax.set_xlabel('actual rides (test)'); ax.set_ylabel('predicted rides'); ax.legend(title='actual level'); plt.tight_layout(); plt.savefig(FIGURES / 'q4_fig2.png',dpi=200)
+t[['day','rides','rides_hat','level','level_hat']].round(1).to_csv(RESULTS / 'q4_test.csv',index=False)
