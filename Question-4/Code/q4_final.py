@@ -1,6 +1,6 @@
 """
 Data Mining Project 07 - Question 4: Checking both predictions
-Keep Bikes_07.csv in the same folder, then run:  python q4_final.py
+Run from the repository root or any working directory: python Question-4/Code/q4_final.py
 The two final models are exactly those fixed in Questions 2 and 3.
 """
 from pathlib import Path
