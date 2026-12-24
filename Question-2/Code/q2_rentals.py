@@ -1,6 +1,6 @@
 """
 Data Mining Project 07 - Question 2: Predicting daily rentals (rides)
-Keep Bikes_07.csv in the same folder, then run:  python q2_rentals.py
+Run from the repository root or any working directory: python Question-2/Code/q2_rentals.py
 Method (course slides): linear / polynomial regression solved by the normal
 equation, z-score scaling, K-fold cross-validation, repeated sampling.
 """
@@ -92,18 +92,18 @@ for a,p,t in zip(ax,[lin,fin],['Linear (degree 1)','Final model (with bikes$^2$)
     g=e.groupby(pd.cut(va.bikes,[4,8,12,16,20,24,28,32,36]),observed=True).mean()
     a.plot([i.mid for i in g.index],g.values,'o-',color='#c0392b',lw=2,label='mean error in 4-bike bins')
     a.axhline(0,color='k',lw=.8); a.set_title(t); a.set_ylabel('actual - predicted (rides)')
-ax[0].legend(fontsize=8); ax[1].set_xlabel('bikes at 8 a.m.'); plt.tight_layout(); plt.savefig('q2_fig1.png',dpi=200); plt.close()
+ax[0].legend(fontsize=8); ax[1].set_xlabel('bikes at 8 a.m.'); plt.tight_layout(); plt.savefig(OUT / 'q2_fig1.png',dpi=200); plt.close()
 plt.figure(figsize=(6.6,3.6))
 for c,l,m in [('cv_train','CV: training folds','o--'),('cv_held','CV: held-out folds','s-'),('valid','validation set','^-')]:
     plt.plot(T.degree,T[c],m,label=l)
-plt.xlabel('polynomial degree'); plt.ylabel('RMSE (rides)'); plt.legend(); plt.tight_layout(); plt.savefig('q2_fig2.png',dpi=200); plt.close()
+plt.xlabel('polynomial degree'); plt.ylabel('RMSE (rides)'); plt.legend(); plt.tight_layout(); plt.savefig(OUT / 'q2_fig2.png',dpi=200); plt.close()
 masks=[va.rides<=q10,(va.rides>q10)&(va.rides<q90),va.rides>=q90]
 fig,ax=plt.subplots(1,2,figsize=(6.6,3.2))
 for a,fn,t in zip(ax,[lambda e:e.mean(),lambda e:(e**2).mean()**.5],['mean error (bias)','RMSE']):
     for off,p,l in [(-.2,lin,'linear'),(.2,fin,'final')]:
         a.bar(np.arange(3)+off,[fn(va[m].rides-p(va[m])) for m in masks],.4,label=l)
     a.set_xticks(range(3),['low\nn=%d'%masks[0].sum(),'middle\nn=%d'%masks[1].sum(),'high\nn=%d'%masks[2].sum()]); a.set_title(t); a.axhline(0,color='k',lw=.8)
-ax[0].set_ylabel('rides (validation)'); ax[1].legend(); plt.tight_layout(); plt.savefig('q2_fig3.png',dpi=200); plt.close()
+ax[0].set_ylabel('rides (validation)'); ax[1].legend(); plt.tight_layout(); plt.savefig(OUT / 'q2_fig3.png',dpi=200); plt.close()
 
 # ---- 6. uncertainty of the improvement (resample validation days 5000 times)
 g=np.random.default_rng(1)
