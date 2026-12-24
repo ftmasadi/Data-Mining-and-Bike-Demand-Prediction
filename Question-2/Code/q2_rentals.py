@@ -6,7 +6,9 @@ equation, z-score scaling, K-fold cross-validation, repeated sampling.
 """
 import pandas as pd, numpy as np
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
-d=pd.read_csv('D:/Data_Mining_Project_07/data/Bikes_07.csv')
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+d=pd.read_csv(ROOT / "data" / "raw" / "Bikes_07.csv")
 F=['temp','rain','wind','classes','people','bikes']
 tr,va,te=[d[d['set']==s].reset_index(drop=True) for s in('train','valid','test')]
 def fit(train,deg,feats=F):
@@ -81,6 +83,8 @@ print({k:round(float(v),3) for k,v in fin.theta.items()})
 print('D4835 linear/final:',lin(d[d.day=='D4835']),fin(d[d.day=='D4835']))
 
 # ---- 5. figures
+OUT = ROOT / "Question-2" / "Figures"
+OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
 fig,ax=plt.subplots(2,1,figsize=(6.6,6.2),sharex=True,sharey=True)
 for a,p,t in zip(ax,[lin,fin],['Linear (degree 1)','Final model (with bikes$^2$)']):
