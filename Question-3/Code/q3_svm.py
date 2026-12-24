@@ -1,6 +1,6 @@
 """
 Data Mining Project 07 - Question 3: Predicting the closing level with SVM
-Keep Bikes_07.csv in the same folder, then run:  python q3_svm.py
+Run from the repository root or any working directory: python Question-3/Code/q3_svm.py
 Needs: pandas, numpy, matplotlib, scikit-learn
 All statistics (fill values, mean, std) come from training rows only.
 """
@@ -157,7 +157,7 @@ for a,f in zip(ax,['people','rain']):
         s = tr[tr.level==c]; a.scatter(s.bikes,s[f],s=8,c=col[c],label=c,alpha=.8)
     a.set_xlabel('bikes at 8 a.m.')
 ax[0].set_ylabel('people (7-8 a.m.)'); ax[1].set_ylabel('rain (mm)'); ax[0].legend(title='actual level')
-plt.tight_layout(); plt.savefig('q3_fig1.png',dpi=200); plt.close()
+plt.tight_layout(); plt.savefig(OUT / 'q3_fig1.png',dpi=200); plt.close()
 med = tr[F].median()
 gx,gy = np.meshgrid(np.linspace(0,36,200), np.linspace(400,2800,200))
 g = pd.DataFrame({f: med[f] for f in F}, index=range(gx.size)); g['bikes']=gx.ravel(); g['people']=gy.ravel()
@@ -169,14 +169,14 @@ for a,(n,m) in zip(ax,M.items()):
     for c in C_:
         s = va[va.level==c]; a.scatter(s.bikes,s.people,s=6,c=col[c],label=c)
     a.set_title(n,fontsize=8); a.set_xlabel('bikes at 8 a.m.')
-ax[0].set_ylabel('people (7-8 a.m.)'); ax[0].legend(fontsize=7); plt.tight_layout(); plt.savefig('q3_fig2.png',dpi=200); plt.close()
+ax[0].set_ylabel('people (7-8 a.m.)'); ax[0].legend(fontsize=7); plt.tight_layout(); plt.savefig(OUT / 'q3_fig2.png',dpi=200); plt.close()
 fig,ax = plt.subplots(figsize=(6.0,2.8))
 S = ovr.scores(va).High
 for i,c in enumerate(C_):
     v = S[va.level==c]; ax.scatter(v, i+rng.uniform(-.2,.2,len(v)), s=9, c=col[c])
 for t,l in [(0,'--'),(-.5,':')]: ax.axvline(t,color='k',ls=l,lw=1,label=f'cutoff {t}')
 ax.set_yticks(range(3),C_); ax.set_ylabel('actual level'); ax.set_xlabel('High-vs-rest SVM score (validation)'); ax.legend()
-plt.tight_layout(); plt.savefig('q3_fig3.png',dpi=200); plt.close()
+plt.tight_layout(); plt.savefig(OUT / 'q3_fig3.png',dpi=200); plt.close()
 
 # 7. Final model, fixed above: polynomial d=2, C=1, OvR, largest score. Test used once.
 for n,df in [('train',tr),('valid',va),('test',te)]:
