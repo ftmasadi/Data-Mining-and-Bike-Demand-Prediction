@@ -105,5 +105,3 @@ The assignment requests one written report in DOCX or PDF format containing answ
 The final written report belongs in [Final-Report/](Final-Report/).
 
 ## Notes
-
-This repository is an academic project. The dataset is simulated and conclusions should be interpreted within the scope of the supplied station and assignment. Confirm that redistribution of the course dataset and project materials is permitted before making the repository public.
