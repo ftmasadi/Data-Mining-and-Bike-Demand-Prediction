@@ -38,12 +38,4 @@ The script saves:
 
 The plots and top-two match results should be incorporated into the Question 1 section of the final report.
 
-## Interpretation checklist
-
-- Explain why the missing `people` value matters for the comparison.
-- Justify the selected features and training-only standardization.
-- Compare the top two days and their scores under both measures.
-- Explain why the ordering changes or remains stable.
-- State limitations of matching one validation day to the available training days.
-
 See the [project-wide README](../README.md) for the dataset protocol and reproducibility requirements.
