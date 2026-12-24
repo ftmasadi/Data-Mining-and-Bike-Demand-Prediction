@@ -5,8 +5,8 @@ Two ways of finding a match, with everything else kept fixed:
   1) Euclidean distance  -> compares VALUES (how far apart two days are)
   2) Cosine similarity   -> compares PATTERN (the angle between two day-vectors)
 
-Usage: keep Bikes_07.csv in the same folder, then run
-    python q1_similar_days.py
+Run from the repository root or any working directory:
+    python Question-1/Code/q1_similar_days.py
 """
 from pathlib import Path
 import numpy as np
