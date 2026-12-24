@@ -40,12 +40,4 @@ python Question-4/Code/q4_final.py
 
 The script creates the `Figures` and `Results` directories if they do not already exist.
 
-## Report requirements
 
-- Present both predictions and both actual outcomes for D2884 and D9923.
-- Explain what opening bikes and actual rentals imply about the closing count and returns, while stating what remains unknown.
-- Define a counterexample pattern, count it in the test set and show a third day that fits or comes closest.
-- Give a practical recommendation and identify the weakest part of the argument.
-- Report test errors and the classification confusion matrix with actual and predicted class labels.
-
-The final model specifications should remain unchanged during this evaluation.
