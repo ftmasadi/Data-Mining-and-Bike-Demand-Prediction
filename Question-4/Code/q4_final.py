@@ -65,7 +65,7 @@ g = ['bikes','rides']; gm, gs = tr[g].mean(), tr[g].std(ddof=0)
 def knn(df,k):
     a = ((tr[g]-gm)/gs).values; b = ((df[g]-gm)/gs).values
     near = np.argsort(((b[:,None,:]-a[None,:,:])**2).sum(2),axis=1,kind='stable')[:,:k]
-    return np.array([max(C_, key=list(tr.level.values[i]).count) for i in near])
+    return np.array([max(C_, key=lambda cls: np.sum(tr.level.values[idx] == cls)) for idx in near])
 for k in (5,15,25,45):
     print('k',k,'valid acc %.3f'%np.mean(knn(va,k)==va.level))
     p = knn(t,k); print('   test acc %.3f'%np.mean(p==t.level), {c:int(((p==c)&(t.level==c)).sum()) for c in C_})
@@ -93,7 +93,7 @@ print('RETURNS', t.groupby('level')[['rides','bikes','rlo','rhi']].median().rein
 def knnf(df,k,g):
     mm, ss = tr[g].mean(), tr[g].std(ddof=0); a=((tr[g]-mm)/ss).values; b=((df[g]-mm)/ss).values
     near=np.argsort(((b[:,None,:]-a[None,:,:])**2).sum(2),axis=1,kind='stable')[:,:k]
-    return np.array([max(C_,key=list(tr.level.values[i]).count) for i in near])
+    return np.array([max(C_, key=lambda cls: np.sum(tr.level.values[idx] == cls)) for idx in near])
 for g_ in (['bikes'],['rides'],['bikes','rides']):
     best = max((5,15,25,45), key=lambda k: np.mean(knnf(va,k,g_)==va.level))
     p = knnf(t,best,g_); print('KNN',g_,best,'valid %.3f test %.3f'%(np.mean(knnf(va,best,g_)==va.level), np.mean(p==t.level)), {c:(int(((p==c)&(t.level==c)).sum()), int((p==c).sum())) for c in C_})
