@@ -8,7 +8,9 @@ Two ways of finding a match, with everything else kept fixed:
 Usage: keep Bikes_07.csv in the same folder, then run
     python q1_similar_days.py
 """
-import numpy as np                  # vector arithmetic
+from pathlib import Path
+import numpy as np
+# vector arithmetic
 import pandas as pd                 # reading and filtering the table
 import matplotlib.pyplot as plt     # figures for the report
 
@@ -19,7 +21,8 @@ ALL_INPUTS = ["temp", "rain", "wind", "classes", "people", "bikes"]
 FEATURES = ["temp", "rain", "wind", "classes", "bikes"]
 
 # ---------------------------------------------------------------- 1. Load data
-df = pd.read_csv("D:/Data_Mining_Project_07/data/Bikes_07.csv")
+ROOT = Path(__file__).resolve().parents[2]
+df = pd.read_csv(ROOT / "data" / "raw" / "Bikes_07.csv")
 train = df[df["set"] == "train"].set_index("day")   # only training days can be matches
 target = df.set_index("day").loc[TARGET]
 print("Target raw readings:\n", target[ALL_INPUTS], sep="")
@@ -105,7 +108,9 @@ for ax, best, title in zip(axes, [top_e, top_c], ["Euclidean matches", "Cosine m
     ax.set(title=title, ylabel="z-score (training)")
     ax.legend()
 plt.tight_layout()
-plt.savefig("fig1_profiles.png", dpi=200)
+OUT = ROOT / "Question-1" / "Figures"
+OUT.mkdir(parents=True, exist_ok=True)
+plt.savefig(OUT / "fig1_profiles.png", dpi=200)
 plt.close()
 
 # Figure 2: every training day placed by both scores (upper-left = good on both)
@@ -119,7 +124,7 @@ plt.xlabel("Euclidean distance (smaller is better)")
 plt.ylabel("Cosine similarity (larger is better)")
 plt.legend()
 plt.tight_layout()
-plt.savefig("fig2_scores.png", dpi=200)
+plt.savefig(OUT / "fig2_scores.png", dpi=200)
 plt.close()
 
 # Full details of the four selected days (rides/level shown only for discussion)
