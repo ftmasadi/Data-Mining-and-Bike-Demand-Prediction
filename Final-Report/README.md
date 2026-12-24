@@ -1,27 +1,39 @@
-# Final written report
+# Final Project Report
 
-This folder is reserved for the single, consolidated written report for Data Mining Project 07.
+This folder contains the final consolidated report for **Data Mining Project 07: Bike Demand Prediction**.
 
-## Required format
+## Report Overview
 
-Submit one **Word (.docx) or PDF** document. The first page must include the student's name and project number. The report must answer all four questions in writing.
+The report presents the complete analysis, methodology, implementation results, and evaluation of all four project questions.
 
-## Required content
+It covers:
 
-- Explain and justify methodological decisions using course theory, definitions and formulas.
-- Compare reasonable alternatives and check the predicted effects against observed results.
-- Include at least one original plot for each question, with justified variables, scales and plot type.
-- Place plots, tables and calculations beside the explanations they support; label axes, units, groups and data splits.
-- Include model settings and numerical evidence.
-- For both prediction tasks, report training and validation errors for each model and test errors for both final models.
-- Show results by sample where relevant, and include classification metrics and confusion matrices for validation and final testing, clearly labeling actual and predicted classes.
-- Identify the day IDs and predictions discussed in the analysis.
-- Put longer outputs in an appendix within the same document.
+- Similar-day analysis using distance and similarity measures.
+- Bike rental prediction using regression methods.
+- Station-level classification using Support Vector Machines (SVM).
+- Final prediction and evaluation of both rental demand and station level.
 
-The assignment requests **results and explanations only** in the written report; code and notebooks should be left out.
+## Report Contents
 
-## Suggested filename
+The report includes:
 
-`Project_07_Final_Report.pdf` or `Project_07_Final_Report.docx`
+- Problem definition and dataset description.
+- Methodological explanations and mathematical formulations.
+- Model selection and parameter settings.
+- Experimental results, visualizations, and performance evaluation.
+- Analysis of prediction errors and limitations.
+- Final conclusions and recommendations.
 
-Place the finished report in this folder. Confirm course rules before publishing the report publicly.
+## Report File
+
+The final report is available below:
+
+- **Final Report:** [Project 07 Final Report](Project_07_Final_Report.pdf)
+
+## Project Repository
+
+For the source code, dataset information, generated results, and Google Colab notebook, see the [main project repository](../README.md).
+
+---
+
+*This report is the consolidated written submission for Data Mining Project 07.*
